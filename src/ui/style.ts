@@ -1,6 +1,6 @@
 /** Original cgit theme — wrapped for src/ui/style.ts */
 export const CSS = `
-* {
+:root {
   --cl-black:       hsl(140, 1%, 6%);
   --cl-gray-0:      hsl(140, 2%, 8%);
   --cl-gray-1:      hsl(140, 2%, 12%);
@@ -34,7 +34,7 @@ body {
 	background: var(--cl-gray-0);
 }
 
-.markdown-body code, .highlight, {
+.markdown-body code, .highlight {
 	color: var(--cl-white) !important;
 	background-color: var(--cl-black) !important;
 	border: 1px solid var(--cl-gray-3) !important;
@@ -113,7 +113,7 @@ div#cgit table.tabs {
 
 div#cgit table.tabs td {
 	padding: 0.5em;
-	vertical-align: center;
+	vertical-align: middle;
 }
 
 div#cgit table.tabs td a {
@@ -147,8 +147,18 @@ div#cgit table.tabs td.form form {
 div#cgit table.tabs td.form input,
 div#cgit table.tabs td.form select {
 	font-size: 90%;
-  background-color: var(--cl-gray-2);
-  color: var(--cl-white);
+	background-color: var(--cl-gray-2);
+	color: var(--cl-white);
+	border: 1px solid var(--cl-gray-3);
+	padding: 4px 6px;
+	border-radius: 0;
+}
+
+div#cgit table.tabs td.form input[type="submit"],
+div#cgit table.tabs td.form button {
+	background-color: var(--cl-gray-3);
+	color: var(--cl-white);
+	cursor: pointer;
 }
 
 div#cgit div.path {
@@ -163,7 +173,6 @@ div#cgit div.content {
 	padding: 2em;
 	border-bottom: solid 3px var(--cl-gray-3);
 }
-
 
 div#cgit table.list {
 	width: 100%;
@@ -209,10 +218,6 @@ div#cgit table.list tr.nohover-highlight:hover:nth-child(odd) {
 
 div#cgit table.list th {
 	font-weight: bold;
-	/* color: var(--cl-gray-6);
-	border-top: dashed 2px var(--cl-gray-6);
-	border-bottom: dashed 2px var(--cl-gray-6);
-	*/
 	padding: 0.1em 0.5em 0.05em 0.5em;
 	vertical-align: baseline;
 }
@@ -356,7 +361,7 @@ div#cgit table.blob td.linenumbers {
 	margin: 0; padding: 0 0.5em 0 0.5em;
 	vertical-align: top;
 	text-align: right;
-	border-right: 2px solid gray;
+	border-right: 2px solid var(--cl-gray-4);
 }
 
 div#cgit table.blob pre {
@@ -365,7 +370,7 @@ div#cgit table.blob pre {
 
 div#cgit table.blob td.linenumbers a,
 div#cgit table.ssdiff td.lineno a {
-	color: gray;
+	color: var(--cl-gray-5);
 	text-align: right;
 	text-decoration: none;
 }
@@ -395,7 +400,7 @@ div#cgit table.blame div.alt:nth-child(even) {
 }
 
 div#cgit table.blame div.alt:nth-child(odd) {
-	background: white;
+	background: var(--cl-gray-0);
 }
 
 div#cgit table.blame td.lines > div {
@@ -495,8 +500,9 @@ div#cgit div.notes-header {
 div#cgit div.notes {
 	white-space: pre;
 	font-family: "Roboto Mono", monospace;
-	border: solid 2px #ee9;
-	background-color: #ffd;
+	border: solid 2px var(--cl-yellow);
+	background-color: var(--cl-gray-2);
+	color: var(--cl-white);
 	padding: 0.3em 2em 0.3em 1em;
 	float: left;
 }
@@ -638,7 +644,6 @@ div#cgit a.secondary {
 }
 
 div#cgit td.toplevel-repo {
-
 }
 
 div#cgit table.list td.sublevel-repo {
@@ -727,7 +732,7 @@ div#cgit a.tag-deco {
 	margin: 0px 0.5em;
 	padding: 0px 0.25em;
 	background-color: var(--cl-black);
-	border: solid 2px var(--cl-gray-5)700;
+	border: solid 2px var(--cl-yellow);
 }
 
 div#cgit a.tag-annotated-deco {
@@ -735,7 +740,7 @@ div#cgit a.tag-annotated-deco {
 	margin: 0px 0.5em;
 	padding: 0px 0.25em;
 	background-color: var(--cl-black);
-	border: solid 2px var(--cl-gray-5)700;
+	border: solid 2px var(--cl-yellow);
 }
 
 div#cgit a.remote-deco {
@@ -764,7 +769,7 @@ div#cgit div.commit-subject a.deco {
 }
 
 div#cgit table.stats {
-	border: solid 2px black;
+	border: solid 2px var(--cl-black);
 	border-collapse: collapse;
 }
 
@@ -772,13 +777,13 @@ div#cgit table.stats th {
 	text-align: left;
 	padding: 2px 0.5em;
 	background-color: var(--cl-gray-1);
-	border: solid 2px black;
+	border: solid 2px var(--cl-black);
 }
 
 div#cgit table.stats td {
 	text-align: right;
 	padding: 2px 0.5em;
-	border: solid 2px black;
+	border: solid 2px var(--cl-black);
 }
 
 div#cgit table.stats td.total {
@@ -789,7 +794,6 @@ div#cgit table.stats td.total {
 div#cgit table.stats td.sum {
 	color: var(--cl-red-6);
 	font-weight: bold;
-/*	background-color: var(--cl-gray-1); */
 }
 
 div#cgit table.stats td.left {
@@ -798,14 +802,14 @@ div#cgit table.stats td.left {
 
 div#cgit table.vgraph {
 	border-collapse: separate;
-	border: solid 2px black;
+	border: solid 2px var(--cl-black);
 	height: 200px;
 }
 
 div#cgit table.vgraph th {
 	background-color: var(--cl-gray-1);
 	font-weight: bold;
-	border: solid 2px white;
+	border: solid 2px var(--cl-white);
 	padding: 2px 0.5em;
 }
 
@@ -819,14 +823,14 @@ div#cgit table.vgraph div.bar {
 }
 
 div#cgit table.hgraph {
-	border: solid 2px black;
+	border: solid 2px var(--cl-black);
 	width: 800px;
 }
 
 div#cgit table.hgraph th {
 	background-color: var(--cl-gray-1);
 	font-weight: bold;
-	border: solid 2px black;
+	border: solid 2px var(--cl-black);
 	padding: 2px 0.5em;
 }
 
@@ -939,70 +943,60 @@ div#cgit table.ssdiff td.space div {
 	min-height: 3em;
 }
 
-div#cgit table#header td.form form, div#cgit table#header td.form input, div#cgit table#header td.form select {
-  font-size: 90%;
-  background-color: var(--cl-gray-0);
-  color: var(--cl-white);
-  border: none;
-}
-
-div#cgit table.tabs td.form input, div#cgit table.tabs td.form select {
-  font-size: 90%;
-  background-color: var(--cl-gray-2);
-  color: var(--cl-white);
-  border: 2px solid var(--cl-gray-3);
-  padding: 0.4em;
+div#cgit table#header td.form form,
+div#cgit table#header td.form input,
+div#cgit table#header td.form select {
+	font-size: 90%;
+	background-color: var(--cl-gray-0);
+	color: var(--cl-white);
+	border: none;
 }
 
 a:link {
-  color: var(--cl-orange-6);
-  padding: 4px 8px;
+	color: var(--cl-orange-6);
 }
+
 a:visited, a:active {
-  color: var(--cl-green-6);
+	color: var(--cl-green-6);
 }
 
-
-/* Simple white search controls */
-.content input[type="text"],
-.content input[type="search"],
-.content select {
-    background: #fff;
-    color: #111;
-    border: 1px solid #aaa;
-    border-radius: 0;
-    padding: 4px 6px;
-    font: inherit;
-    height: 24px;
-    box-shadow: none;
-    outline: none;
+/* Dark search controls */
+div#cgit input[type="text"],
+div#cgit input[type="search"],
+div#cgit select {
+	background: var(--cl-gray-2);
+	color: var(--cl-white);
+	border: 1px solid var(--cl-gray-3);
+	border-radius: 0;
+	padding: 4px 6px;
+	font: inherit;
+	box-shadow: none;
+	outline: none;
 }
 
-.content input[type="text"],
-.content input[type="search"] {
-    width: 250px;
+div#cgit input[type="text"],
+div#cgit input[type="search"] {
+	width: 180px;
 }
 
-.content input[type="submit"],
-.content button {
-    background: #eee;
-    color: #111;
-    border: 1px solid #aaa;
-    border-radius: 0;
-    padding: 3px 9px;
-    font: inherit;
-    cursor: pointer;
+div#cgit input[type="submit"],
+div#cgit button {
+	background: var(--cl-gray-3);
+	color: var(--cl-white);
+	border: 1px solid var(--cl-gray-4);
+	border-radius: 0;
+	padding: 3px 9px;
+	font: inherit;
+	cursor: pointer;
 }
 
-.content input:focus,
-.content select:focus {
-    outline: 1px solid #888;
+div#cgit input:focus,
+div#cgit select:focus {
+	border-color: var(--cl-orange-6);
 }
 
-
-a:hover {
-  color: var(--cl-black) !important;
-  background-color: var(--cl-magenta-7);
+div#cgit a:hover {
+	color: var(--cl-black) !important;
+	background-color: var(--cl-magenta-7);
 }
-
 `;

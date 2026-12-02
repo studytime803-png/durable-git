@@ -1,4 +1,3 @@
-
 const ESCAPES: Record<string, string> = {
   "&": "&amp;",
   "<": "&lt;",
@@ -84,6 +83,14 @@ export function fmtDate2822(unixSecs: number, tz: string): string {
   );
 }
 
+export interface SearchOpts {
+  action: string;
+  query?: string;
+  searchType?: string;
+  ref?: string;
+  options?: { value: string; label: string }[];
+}
+
 export interface LayoutOpts {
   site: string;
   siteDesc: string;
@@ -96,6 +103,7 @@ export interface LayoutOpts {
   hasAbout?: boolean;
   branches?: string[];
   formAction?: string;
+  tabSearch?: SearchOpts;
   body: string;
 }
 
@@ -128,6 +136,30 @@ export function layout(o: LayoutOpts): string {
       return `<a${active} href='${href}'>${id}</a>`;
     })
     .join("");
+
+  const tabSearchHtml = o.tabSearch
+    ? `<td class='form'>
+        <form method='get' action='${esc(o.tabSearch.action)}'>
+          ${o.tabSearch.ref ? `<input type='hidden' name='h' value='${esc(o.tabSearch.ref)}'/>` : ""}
+          ${
+            o.tabSearch.options && o.tabSearch.options.length
+              ? `<select name='qt'>
+                  ${o.tabSearch.options
+                    .map(
+                      (opt) =>
+                        `<option value='${esc(opt.value)}'${
+                          opt.value === o.tabSearch?.searchType ? " selected='selected'" : ""
+                        }>${esc(opt.label)}</option>`
+                    )
+                    .join("")}
+                </select>`
+              : ""
+          }
+          <input type='search' name='q' value='${esc(o.tabSearch.query ?? "")}'/>
+          <input type='submit' value='search'/>
+        </form>
+      </td>`
+    : "";
 
   const crumb = o.repo
     ? ` : <a title='${esc(o.repo)}' href='${r}/'>${esc(o.repo)}</a>`
@@ -185,6 +217,7 @@ ${switcher ? "<td class='sub right'></td>" : ""}
 <table class='tabs'>
 <tr>
 <td>${tabHtml}</td>
+${tabSearchHtml}
 </tr>
 </table>
 

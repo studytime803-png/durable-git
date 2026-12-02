@@ -961,6 +961,45 @@ a:link {
 a:visited, a:active {
   color: var(--cl-green-6);
 }
+
+
+/* Simple white search controls */
+.content input[type="text"],
+.content input[type="search"],
+.content select {
+    background: #fff;
+    color: #111;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    padding: 4px 6px;
+    font: inherit;
+    height: 24px;
+    box-shadow: none;
+    outline: none;
+}
+
+.content input[type="text"],
+.content input[type="search"] {
+    width: 250px;
+}
+
+.content input[type="submit"],
+.content button {
+    background: #eee;
+    color: #111;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    padding: 3px 9px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.content input:focus,
+.content select:focus {
+    outline: 1px solid #888;
+}
+
+
 a:hover {
   color: var(--cl-black) !important;
   background-color: var(--cl-magenta-7);

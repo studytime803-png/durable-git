@@ -1,485 +1,772 @@
-/** A faithful recreation of cgit's default stylesheet (cgit.css). */
+
+/** OBSIDIAN — Dark mineral, organic, minimal Git interface. */
 export const CSS = `
 div#cgit {
-  padding: 0em;
-  margin: 0em;
-  font-family: sans-serif;
-  font-size: 10pt;
-  color: #333;
-  background: white;
-  padding: 4px;
+  --obsidian: #181917;
+  --basalt: #22231F;
+  --stone: #30312B;
+  --ash: #41433A;
+  --olive: #A1A77A;
+  --teal: #72A69A;
+  --clay: #B78D78;
+  --lilac: #A99BB7;
+  --cream: #E6E5DC;
+  --muted: #A6A69A;
+  --gold: #C5B477;
+  --coral: #C98279;
+
+  padding: 20px;
+  margin: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cream);
+  background: var(--obsidian);
 }
+
+div#cgit *,
+div#cgit *::before,
+div#cgit *::after {
+  box-sizing: border-box;
+}
+
 div#cgit a {
-  color: blue;
+  color: var(--olive);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+div#cgit a:hover {
+  color: var(--cream);
   text-decoration: none;
 }
-div#cgit a:hover {
-  text-decoration: underline;
-}
+
 div#cgit table {
   border-collapse: collapse;
 }
+
+/* Header */
+
 div#cgit table#header {
   width: 100%;
-  margin-bottom: 1em;
+  margin-bottom: 20px;
 }
+
 div#cgit table#header td.logo {
-  width: 96px;
+  width: 60px;
   vertical-align: top;
 }
+
 div#cgit table#header td.main {
-  font-size: 250%;
+  font-size: 220%;
+  font-weight: 700;
+  letter-spacing: -1px;
   padding-left: 10px;
   white-space: nowrap;
 }
+
 div#cgit table#header td.main a {
-  color: #000;
+  color: var(--cream);
 }
+
 div#cgit table#header td.form {
   text-align: right;
   vertical-align: bottom;
   padding-right: 1em;
   padding-bottom: 2px;
-  white-space: nowrap;
 }
+
 div#cgit table#header td.sub {
-  color: #777;
-  border-top: solid 1px #ccc;
-  padding-left: 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--ash);
+  padding: 10px;
 }
+
+/* Navigation */
+
 div#cgit table.tabs {
-  border-bottom: solid 3px #ccc;
-  border-collapse: collapse;
-  margin-top: 2em;
-  margin-bottom: 0px;
   width: 100%;
+  margin-top: 25px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--ash);
 }
+
 div#cgit table.tabs td {
-  padding: 0px 1em;
+  padding: 0 8px;
   vertical-align: bottom;
 }
+
 div#cgit table.tabs td a {
-  padding: 2px 0.75em;
-  color: #777;
-  font-size: 110%;
+  display: inline-block;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
 }
+
+div#cgit table.tabs td a:hover {
+  color: var(--cream);
+}
+
 div#cgit table.tabs td a.active {
-  color: #000;
-  background-color: #ccc;
+  color: var(--olive);
+  background: transparent;
+  border-bottom: 2px solid var(--olive);
 }
+
 div#cgit table.tabs a[href]:hover {
   text-decoration: none;
 }
+
 div#cgit table.tabs td.form {
   text-align: right;
 }
+
 div#cgit table.tabs td.form form {
-  padding-bottom: 2px;
-  font-size: 90%;
+  padding-bottom: 5px;
   white-space: nowrap;
 }
+
+/* Breadcrumb / path */
+
 div#cgit div.path {
-  margin: 0px;
-  padding: 5px 2em 2px 2em;
-  color: #000;
-  background-color: #eee;
+  margin: 15px 0 0;
+  padding: 12px 16px;
+  color: var(--muted);
+  background: var(--basalt);
+  border: 1px solid var(--ash);
+  border-radius: 8px 8px 0 0;
 }
+
+div#cgit div.path a {
+  color: var(--olive);
+}
+
+/* Main content */
+
 div#cgit div.content {
-  margin: 0px;
-  padding: 2em;
-  border-bottom: solid 3px #ccc;
+  margin: 0;
+  padding: 24px;
+  background: var(--basalt);
+  border: 1px solid var(--ash);
+  border-radius: 8px;
+  overflow-x: auto;
 }
+
+div#cgit div.path + div.content {
+  border-radius: 0 0 8px 8px;
+  border-top: 0;
+}
+
+/* Repository and file lists */
+
 div#cgit table.list {
   width: 100%;
   border: none;
   border-collapse: collapse;
 }
+
 div#cgit table.list tr {
-  background: white;
+  background: transparent;
+  border-bottom: 1px solid var(--ash);
 }
+
 div#cgit table.list tr.logheader {
-  background: #eee;
+  background: var(--stone);
 }
+
 div#cgit table.list tr:hover {
-  background: #eee;
+  background: rgba(161, 167, 122, 0.07);
 }
-div#cgit table.list tr.nohover, div#cgit table.list tr.nohover:hover {
-  background: white;
+
+div#cgit table.list tr.nohover,
+div#cgit table.list tr.nohover:hover {
+  background: transparent;
 }
+
 div#cgit table.list th {
-  font-weight: bold;
-  border-top: dashed 1px #888;
-  border-bottom: dashed 1px #888;
-  padding: 0.1em 0.5em 0.05em 0.5em;
-  vertical-align: baseline;
+  font-weight: 600;
+  color: var(--muted);
+  border-top: none;
+  border-bottom: 1px solid var(--ash);
+  padding: 12px 10px;
   text-align: left;
 }
+
 div#cgit table.list td {
   border: none;
-  padding: 0.1em 0.5em 0.1em 0.5em;
+  padding: 10px;
+  color: var(--cream);
 }
-div#cgit table.list td.commitgraph {
-  font-family: monospace;
-  white-space: pre;
-}
-div#cgit table.list td.logsubject {
-  font-family: monospace;
-  font-weight: bold;
-}
+
+div#cgit table.list td.commitgraph,
+div#cgit table.list td.logsubject,
 div#cgit table.list td.logmsg {
-  font-family: monospace;
-  white-space: pre;
-  padding: 0 0.5em;
+  font-family: "SFMono-Regular", Consolas, monospace;
 }
+
+div#cgit table.list td.logsubject {
+  font-weight: 600;
+}
+
+div#cgit table.list td.logmsg {
+  white-space: pre-wrap;
+}
+
 div#cgit table.list td a {
-  color: black;
+  color: var(--cream);
 }
+
 div#cgit table.list td a.ls-dir {
-  font-weight: bold;
-  color: #00f;
+  font-weight: 600;
+  color: var(--olive);
 }
+
 div#cgit table.list td a:hover {
-  color: #00f;
+  color: var(--teal);
 }
-div#cgit td.ls-size {
-  text-align: right;
-  font-family: monospace;
-  width: 10em;
-}
+
+div#cgit td.ls-size,
 div#cgit td.ls-mode {
   font-family: monospace;
+  color: var(--muted);
+}
+
+div#cgit td.ls-size {
+  text-align: right;
   width: 10em;
 }
+
+/* Code viewer */
+
 div#cgit table.blob {
-  margin-top: 0.5em;
-  border-top: solid 1px black;
+  margin-top: 12px;
+  width: 100%;
+  border-top: 1px solid var(--ash);
+  background: var(--obsidian);
 }
+
 div#cgit table.blob td.linenumbers {
   margin: 0;
-  padding: 0 0 0 0.5em;
+  padding: 0 12px;
   vertical-align: top;
   text-align: right;
-  border-right: 1px solid gray;
+  border-right: 1px solid var(--ash);
+  color: var(--muted);
+  user-select: none;
 }
+
 div#cgit table.blob pre {
   padding: 0;
   margin: 0;
 }
+
 div#cgit table.blob td.linenumbers a {
-  color: gray;
-  text-align: right;
+  color: var(--muted);
   font-family: monospace;
 }
+
 div#cgit table.blob td.lines {
   margin: 0;
-  padding: 0 0 0 0.5em;
+  padding: 0 12px;
   vertical-align: top;
 }
-div#cgit table.blob td.lines pre, div#cgit td.lines code {
-  font-family: monospace;
+
+div#cgit table.blob td.lines pre,
+div#cgit td.lines code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  color: var(--cream);
+  line-height: 1.7;
 }
+
+/* Footer */
+
 div#cgit div.footer {
-  margin-top: 0.5em;
+  margin-top: 30px;
   text-align: center;
-  font-size: 80%;
-  color: #ccc;
+  font-size: 12px;
+  color: var(--muted);
 }
+
 div#cgit div.footer a {
-  color: #ccc;
-  text-decoration: none;
+  color: var(--muted);
 }
-div#cgit div.footer a:hover {
-  text-decoration: underline;
-}
+
+/* Commit information */
+
 div#cgit table.commit-info {
   border-collapse: collapse;
-  margin-top: 1.5em;
+  margin-top: 20px;
 }
+
 div#cgit table.commit-info th {
   text-align: left;
   font-weight: normal;
-  padding: 0.1em 1em 0.1em 0.1em;
+  color: var(--muted);
+  padding: 5px 16px 5px 5px;
   vertical-align: top;
 }
+
 div#cgit table.commit-info td {
   font-weight: normal;
-  padding: 0.1em 1em 0.1em 0.1em;
+  padding: 5px;
+  color: var(--cream);
 }
+
 div#cgit div.commit-subject {
-  font-weight: bold;
-  font-size: 125%;
-  margin: 1.5em 0em 0.5em 0em;
-  padding: 0em;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 24px 0 10px;
+  color: var(--cream);
 }
+
 div#cgit div.commit-msg {
-  white-space: pre;
+  white-space: pre-wrap;
   font-family: monospace;
+  color: var(--muted);
 }
+
+/* Diff statistics */
+
 div#cgit div.diffstat-header {
-  font-weight: bold;
-  padding-top: 1.5em;
+  font-weight: 600;
+  padding-top: 24px;
 }
+
 div#cgit table.diffstat {
   border-collapse: collapse;
-  border: solid 1px #aaa;
-  background-color: #eee;
+  border: 1px solid var(--ash);
+  background: var(--stone);
+  border-radius: 8px;
 }
+
 div#cgit table.diffstat th {
   font-weight: normal;
   text-align: left;
-  text-decoration: underline;
-  padding: 0.1em 1em 0.1em 0.1em;
-  font-size: 100%;
+  color: var(--muted);
+  padding: 8px;
 }
+
 div#cgit table.diffstat td {
-  padding: 0.2em 0.2em 0.1em 0.1em;
-  font-size: 100%;
+  padding: 6px;
   border: none;
 }
+
 div#cgit table.diffstat td span.modechange {
-  padding-left: 1em;
-  color: red;
+  color: var(--gold);
 }
+
 div#cgit table.diffstat td.add a {
-  color: green;
+  color: var(--teal);
 }
+
 div#cgit table.diffstat td.del a {
-  color: red;
+  color: var(--coral);
 }
+
 div#cgit table.diffstat td.graph {
   width: 500px;
   vertical-align: middle;
 }
+
 div#cgit table.diffstat td.graph table {
   border: none;
 }
+
 div#cgit table.diffstat td.graph td {
-  padding: 0px;
-  border: 0px;
+  padding: 0;
+  border: 0;
   height: 7pt;
 }
+
 div#cgit table.diffstat td.graph td.add {
-  background-color: #5c5;
+  background: var(--teal);
 }
+
 div#cgit table.diffstat td.graph td.rem {
-  background-color: #c55;
+  background: var(--coral);
 }
+
 div#cgit div.diffstat-summary {
-  color: #888;
-  padding-top: 0.5em;
+  color: var(--muted);
+  padding-top: 10px;
 }
+
+/* Diff viewer */
+
 div#cgit table.diff {
   width: 100%;
+  background: var(--obsidian);
 }
+
 div#cgit table.diff td {
   font-family: monospace;
   white-space: pre-wrap;
 }
+
 div#cgit table.diff td div.head {
   font-weight: bold;
   margin-top: 1em;
-  color: black;
+  color: var(--cream);
 }
+
 div#cgit table.diff td div.hunk {
-  color: #009;
+  color: var(--lilac);
 }
+
 div#cgit table.diff td div.add {
-  color: green;
+  color: var(--teal);
 }
+
 div#cgit table.diff td div.del {
-  color: red;
+  color: var(--coral);
 }
+
 div#cgit .sha1 {
   font-family: monospace;
   font-size: 90%;
+  color: var(--muted);
 }
+
 div#cgit .left {
   text-align: left;
 }
+
 div#cgit .right {
   text-align: right;
 }
-div#cgit a.branch-deco {
-  color: #000;
-  margin: 0px 0.5em;
-  padding: 0px 0.25em;
-  background-color: #88ff88;
-  border: solid 1px #007700;
-}
-div#cgit a.tag-deco {
-  color: #000;
-  margin: 0px 0.5em;
-  padding: 0px 0.25em;
-  background-color: #ffff88;
-  border: solid 1px #777700;
-}
+
+/* Branches and tags */
+
+div#cgit a.branch-deco,
+div#cgit a.tag-deco,
 div#cgit a.deco {
-  color: #000;
-  margin: 0px 0.5em;
-  padding: 0px 0.25em;
-  background-color: #ff8888;
-  border: solid 1px #770000;
+  display: inline-block;
+  margin: 0 5px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 12px;
 }
-div#cgit span.age-mins {
-  font-size: 90%;
-  color: #080;
+
+div#cgit a.branch-deco {
+  color: var(--teal);
+  background: rgba(114, 166, 154, 0.12);
+  border: 1px solid rgba(114, 166, 154, 0.3);
 }
+
+div#cgit a.tag-deco {
+  color: var(--gold);
+  background: rgba(197, 180, 119, 0.12);
+  border: 1px solid rgba(197, 180, 119, 0.3);
+}
+
+div#cgit a.deco {
+  color: var(--clay);
+  background: rgba(183, 141, 120, 0.12);
+  border: 1px solid rgba(183, 141, 120, 0.3);
+}
+
+/* Commit age */
+
+div#cgit span.age-mins,
 div#cgit span.age-hours {
   font-size: 90%;
-  color: #080;
+  color: var(--teal);
 }
+
 div#cgit span.age-days {
   font-size: 90%;
-  color: #040;
+  color: var(--olive);
 }
+
 div#cgit span.age-weeks {
   font-size: 90%;
-  color: #444;
+  color: var(--muted);
 }
+
 div#cgit span.age-months {
   font-size: 90%;
-  color: #888;
+  color: var(--clay);
 }
+
 div#cgit span.age-years {
   font-size: 90%;
-  color: #bbb;
+  color: var(--muted);
 }
+
+/* Errors */
+
 div#cgit div.error {
-  color: red;
+  color: var(--coral);
   font-weight: bold;
-  margin: 1em 2em;
+  margin: 1em;
+  padding: 12px;
+  background: rgba(201, 130, 121, 0.1);
+  border: 1px solid rgba(201, 130, 121, 0.3);
+  border-radius: 6px;
 }
+
+/* Clone URLs */
+
 div#cgit table.repolist-clone td {
   padding-right: 1em;
 }
+
 div#cgit .clone-url {
   font-family: monospace;
+  color: var(--teal);
 }
-div#cgit span.hl-c { color: #888; font-style: italic; }
-div#cgit span.hl-s { color: #a11; }
-div#cgit span.hl-k { color: #00d; }
-div#cgit span.hl-n { color: #099; }
+
+/* Syntax highlighting */
+
+div#cgit span.hl-c {
+  color: var(--muted);
+  font-style: italic;
+}
+
+div#cgit span.hl-s {
+  color: var(--clay);
+}
+
+div#cgit span.hl-k {
+  color: var(--lilac);
+}
+
+div#cgit span.hl-n {
+  color: var(--teal);
+}
+
+/* Blame */
+
 div#cgit table.blame td.sha1 {
   white-space: nowrap;
   vertical-align: top;
   padding-right: 1em;
 }
+
 div#cgit table.blame td.lines {
   vertical-align: top;
 }
+
 div#cgit table.blame tr:hover {
-  background: #eee;
+  background: rgba(161, 167, 122, 0.07);
 }
+
 div#cgit table.blame pre {
   margin: 0;
   padding: 0;
 }
-div#cgit div.md h1, div#cgit div.md h2 {
-  border-bottom: solid 1px #ccc;
-  padding-bottom: 0.2em;
+
+/* Markdown */
+
+div#cgit div.md h1,
+div#cgit div.md h2 {
+  border-bottom: 1px solid var(--ash);
+  padding-bottom: 0.4em;
+  color: var(--cream);
 }
+
+div#cgit div.md h3,
+div#cgit div.md h4 {
+  color: var(--cream);
+}
+
 div#cgit div.md pre.md-code {
-  background: #f4f4f4;
-  border: solid 1px #ddd;
-  padding: 0.5em;
+  background: var(--obsidian);
+  border: 1px solid var(--ash);
+  border-radius: 8px;
+  padding: 16px;
   overflow-x: auto;
 }
+
 div#cgit div.md code {
-  background: #f4f4f4;
-  padding: 0 0.2em;
+  background: var(--stone);
+  color: var(--olive);
+  padding: 2px 5px;
+  border-radius: 4px;
 }
+
 div#cgit div.md blockquote {
-  border-left: solid 3px #ccc;
+  border-left: 3px solid var(--olive);
   margin-left: 0;
   padding-left: 1em;
-  color: #666;
+  color: var(--muted);
 }
+
 div#cgit div.md img {
   max-width: 100%;
+  border-radius: 8px;
 }
+
 div#cgit div.md table {
   border-collapse: collapse;
-  margin: 0.5em 0;
+  margin: 12px 0;
 }
-div#cgit div.md table th, div#cgit div.md table td {
-  border: solid 1px #ccc;
-  padding: 0.3em 0.6em;
+
+div#cgit div.md table th,
+div#cgit div.md table td {
+  border: 1px solid var(--ash);
+  padding: 8px 12px;
 }
+
 div#cgit div.md table th {
-  background: #f4f4f4;
+  background: var(--stone);
+  color: var(--cream);
 }
+
 div#cgit div.md li.task {
   list-style: none;
   margin-left: -1.2em;
 }
+
 div#cgit div.md li.task input {
   margin-right: 0.4em;
+  accent-color: var(--olive);
 }
+
+/* Statistics */
+
 div#cgit table.stats th {
   text-align: left;
-  padding: 0.1em 0.5em;
-  border-top: dashed 1px #888;
-  border-bottom: dashed 1px #888;
+  padding: 10px;
+  border-bottom: 1px solid var(--ash);
+  color: var(--muted);
 }
+
 div#cgit table.stats td {
   text-align: right;
-  padding: 0.1em 0.5em;
+  padding: 10px;
+  color: var(--cream);
 }
+
 div#cgit table.stats td.name {
   text-align: left;
 }
+
 div#cgit table.list td.snapshots a {
   margin-right: 0.5em;
 }
-div#cgit form select, div#cgit form input {
-  font-size: 90%;
+
+/* Forms */
+
+div#cgit form select,
+div#cgit form input {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--cream);
+  background: var(--stone);
+  border: 1px solid var(--ash);
+  border-radius: 6px;
+  padding: 7px 10px;
 }
-/* small screens: keep the cgit look but shrink the chrome, let the tabs
-   wrap, and scroll wide tables inside their own box instead of the page */
+
+div#cgit form input:focus,
+div#cgit form select:focus {
+  outline: none;
+  border-color: var(--olive);
+}
+
+div#cgit form input[type="submit"],
+div#cgit button {
+  cursor: pointer;
+}
+
+/* Selection and scrollbar */
+
+div#cgit ::selection {
+  color: var(--obsidian);
+  background: var(--olive);
+}
+
+div#cgit ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+div#cgit ::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+
+div#cgit ::-webkit-scrollbar-thumb {
+  background: var(--ash);
+  border-radius: 10px;
+}
+
+div#cgit ::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Responsive */
+
 @media (max-width: 700px) {
+  div#cgit {
+    padding: 10px;
+  }
+
   div#cgit table#header td.main {
     font-size: 150%;
     white-space: normal;
     padding-left: 4px;
   }
+
   div#cgit table#header td.sub {
     padding-left: 4px;
   }
-  div#cgit table.tabs, div#cgit table.tabs tr, div#cgit table.tabs td {
+
+  div#cgit table.tabs,
+  div#cgit table.tabs tr,
+  div#cgit table.tabs td {
     display: block;
   }
+
   div#cgit table.tabs {
     margin-top: 1em;
   }
+
   div#cgit table.tabs td {
-    padding: 0 0.25em;
+    padding: 0 4px;
   }
+
   div#cgit table.tabs td a {
     display: inline-block;
-    padding: 3px 0.6em;
+    padding: 8px;
   }
+
   div#cgit table.tabs td.form {
     text-align: left;
-    padding: 3px 0.6em;
+    padding: 5px 8px;
   }
+
   div#cgit div.path {
-    padding: 5px 0.75em 2px 0.75em;
+    padding: 10px;
   }
+
   div#cgit div.content {
-    padding: 1em 0.75em;
+    padding: 12px;
   }
-  div#cgit table.list, div#cgit table.blob, div#cgit table.blame,
-  div#cgit table.commit-info, div#cgit table.stats {
+
+  div#cgit table.list,
+  div#cgit table.blob,
+  div#cgit table.blame,
+  div#cgit table.commit-info,
+  div#cgit table.stats {
     display: block;
     overflow-x: auto;
   }
+
   div#cgit div.commit-msg {
     overflow-x: auto;
   }
-  div#cgit td.ls-mode, div#cgit td.ls-size {
+
+  div#cgit td.ls-mode,
+  div#cgit td.ls-size {
     width: auto;
   }
-  div#cgit form input[type='text'] {
+
+  div#cgit form input[type="text"] {
     width: 8em;
   }
 }

@@ -1,3 +1,4 @@
+
 import { DurableObject } from "cloudflare:workers";
 import type { Env } from "./env";
 
@@ -6,10 +7,8 @@ export type RepoInfo = {
   desc: string;
   owner: string;
   section: string;
-  priv: number; // 1 = requires auth for all access, hidden from index
-  /** unix millis of the newest commit; the index sort key */
+  priv: number;
   idle: number;
-  /** bumped on every push/config change; used as the page-cache version */
   ver: number;
 };
 
@@ -20,10 +19,10 @@ export type RepoConfig = {
   priv?: boolean;
 };
 
-/** Site-wide list of repositories (one instance, name "registry"). */
 export class Registry extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+
     ctx.storage.sql.exec(`
       CREATE TABLE IF NOT EXISTS repos (
         name TEXT PRIMARY KEY,
@@ -35,21 +34,40 @@ export class Registry extends DurableObject<Env> {
         ver INTEGER NOT NULL DEFAULT 1
       );
     `);
-    // upgrade path for databases created by earlier versions
-    for (const col of ["section TEXT NOT NULL DEFAULT ''", "priv INTEGER NOT NULL DEFAULT 0", "ver INTEGER NOT NULL DEFAULT 1"]) {
+
+    for (const col of [
+      "section TEXT NOT NULL DEFAULT ''",
+      "priv INTEGER NOT NULL DEFAULT 0",
+      "ver INTEGER NOT NULL DEFAULT 1"
+    ]) {
       try {
         ctx.storage.sql.exec(`ALTER TABLE repos ADD COLUMN ${col}`);
       } catch {
-        // column already exists
+        // Column already exists
       }
     }
+
+    // Optimize public repository listings.
+    ctx.storage.sql.exec(`
+      CREATE INDEX IF NOT EXISTS repos_public_idle
+      ON repos(idle DESC)
+      WHERE priv = 0;
+    `);
+
+    ctx.storage.sql.exec(`
+      CREATE INDEX IF NOT EXISTS repos_public_name
+      ON repos(name)
+      WHERE priv = 0;
+    `);
   }
 
   upsert(name: string, idle: number): void {
-    // seed ver from the clock so a deleted-and-recreated repo never reuses
-    // cache-key versions from its previous incarnation
     this.ctx.storage.sql.exec(
-      "INSERT INTO repos (name, idle, ver) VALUES (?, ?, ?) ON CONFLICT(name) DO UPDATE SET idle = excluded.idle, ver = ver + 1",
+      `INSERT INTO repos (name, idle, ver)
+       VALUES (?, ?, ?)
+       ON CONFLICT(name) DO UPDATE SET
+         idle = excluded.idle,
+         ver = ver + 1`,
       name,
       idle,
       Date.now()
@@ -59,8 +77,12 @@ export class Registry extends DurableObject<Env> {
   setConfig(name: string, cfg: RepoConfig, idle?: number): void {
     const cur = this.get(name);
     if (!cur) return;
+
     this.ctx.storage.sql.exec(
-      "UPDATE repos SET desc = ?, owner = ?, section = ?, priv = ?, idle = ?, ver = ver + 1 WHERE name = ?",
+      `UPDATE repos
+       SET desc = ?, owner = ?, section = ?, priv = ?,
+           idle = ?, ver = ver + 1
+       WHERE name = ?`,
       cfg.desc ?? cur.desc,
       cfg.owner ?? cur.owner,
       cfg.section ?? cur.section,
@@ -71,35 +93,45 @@ export class Registry extends DurableObject<Env> {
   }
 
   remove(name: string): void {
-    this.ctx.storage.sql.exec("DELETE FROM repos WHERE name = ?", name);
+    this.ctx.storage.sql.exec(
+      "DELETE FROM repos WHERE name = ?",
+      name
+    );
   }
 
   get(name: string): RepoInfo | null {
-    const rows = this.ctx.storage.sql
-      .exec<RepoInfo>("SELECT name, desc, owner, section, priv, idle, ver FROM repos WHERE name = ?", name)
-      .toArray();
+    const rows = this.ctx.storage.sql.exec<RepoInfo>(
+      `SELECT name, desc, owner, section, priv, idle, ver
+       FROM repos WHERE name = ? LIMIT 1`,
+      name
+    ).toArray();
+
     return rows[0] ?? null;
   }
 
-  /** Public index page feed: excludes private repos, bounded so a large table
-   * can't dump wholesale over RPC. `ns` filters to one namespace ("ns/..."),
-   * as a range scan: '0' is the code point after '/'. */
-  list(limit = 1000, ns?: string): RepoInfo[] {
+  list(limit = 100, ns?: string): RepoInfo[] {
+    const safeLimit = Math.max(1, Math.min(100, Math.floor(limit)));
+
     if (ns) {
-      return this.ctx.storage.sql
-        .exec<RepoInfo>(
-          "SELECT name, desc, owner, section, priv, idle, ver FROM repos WHERE priv = 0 AND name >= ? AND name < ? ORDER BY idle DESC LIMIT ?",
-          `${ns}/`,
-          `${ns}0`,
-          limit
-        )
-        .toArray();
+      return this.ctx.storage.sql.exec<RepoInfo>(
+        `SELECT name, desc, owner, section, priv, idle, ver
+         FROM repos
+         WHERE priv = 0 AND name >= ? AND name < ?
+         ORDER BY idle DESC
+         LIMIT ?`,
+        `${ns}/`,
+        `${ns}0`,
+        safeLimit
+      ).toArray();
     }
-    return this.ctx.storage.sql
-      .exec<RepoInfo>(
-        "SELECT name, desc, owner, section, priv, idle, ver FROM repos WHERE priv = 0 ORDER BY idle DESC LIMIT ?",
-        limit
-      )
-      .toArray();
+
+    return this.ctx.storage.sql.exec<RepoInfo>(
+      `SELECT name, desc, owner, section, priv, idle, ver
+       FROM repos
+       WHERE priv = 0
+       ORDER BY idle DESC
+       LIMIT ?`,
+      safeLimit
+    ).toArray();
   }
 }
